@@ -1,0 +1,22 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+
+psycopg[binary]>=3.2.5
+asyncpg>=0.29.0
+
+numpy>=1.24.0
+pillow>=10.0.0
+
+torch>=2.0.0
+torchvision>=0.15.0
+
+pyyaml>=6.0
+python-multipart>=0.0.9
+
+# git+https://github.com/Google-Health/medsiglip.git  # Not a Python package, install manually if needed
+
+black>=24.0.0
+isort>=5.13.0
+pytest>=8.0.0
+transformers>=4.45.0
+huggingface-hub>=0.25.0

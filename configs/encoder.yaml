@@ -1,0 +1,5 @@
+emb_dim: 768                 # theo dimension vision encoder MedSigLIP
+image_size: 448              # typical for SigLIP/MedSigLIP
+device: "cuda"               # hoặc "cpu"
+model_name: "medsiglip_base" # theo tên checkpoint
+embedding_version: 1

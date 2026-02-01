@@ -1,0 +1,55 @@
+<div class="upload-container">
+  <h2>Upload Medical Image</h2>
+  
+  <div class="upload-area" [class.has-image]="imagePreview">
+    <div *ngIf="!imagePreview" class="upload-placeholder">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      <p>Click to upload or drag and drop</p>
+      <p class="small-text">PNG, JPG, GIF up to 10MB</p>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    </div>
+    
+    <div *ngIf="imagePreview" class="image-preview">
+      <img [src]="imagePreview" alt="Preview">
+      <button class="clear-btn" (click)="clearImage()" title="Clear image">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-controls" *ngIf="selectedFile">
+    <div class="control-group">
+      <label for="k">Number of results:</label>
+      <input type="number" id="k" [(ngModel)]="k" min="1" max="50" class="form-control">
+    </div>
+
+    <div class="control-group">
+      <label for="modality">Modality:</label>
+      <select id="modality" [(ngModel)]="modality" class="form-control">
+        <option *ngFor="let mod of modalities" [value]="mod">{{mod}}</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="bodyPart">Body Part:</label>
+      <select id="bodyPart" [(ngModel)]="bodyPart" class="form-control">
+        <option *ngFor="let part of bodyParts" [value]="part">{{part}}</option>
+      </select>
+    </div>
+
+    <button class="search-btn" (click)="onSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      Search Similar Images
+    </button>
+  </div>
+</div>

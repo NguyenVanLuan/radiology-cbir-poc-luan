@@ -1,0 +1,82 @@
+<div class="results-container">
+  <h2>Search Results</h2>
+  
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Searching for similar images...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && results.length === 0" class="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+    <p>No results found. Upload an image to search for similar cases.</p>
+  </div>
+
+  <!-- Results Grid -->
+  <div *ngIf="!loading && !error && results.length > 0" class="results-grid">
+    <div class="results-header">
+      <span class="result-count">{{ results.length }} results found</span>
+    </div>
+    
+    <div class="grid">
+      <div *ngFor="let result of results" class="result-card">
+        <div class="image-container">
+          <img [src]="'http://localhost:8000/series-image/' + result.series_uid" 
+               [alt]="result.file_name" 
+               class="result-image"
+               (error)="onImageError($event)"
+               (load)="onImageLoad($event)">
+          <div *ngIf="imageLoading[result.series_uid]" class="image-loading">
+            <div class="spinner-small"></div>
+          </div>
+        </div>
+        
+        <div class="result-info">
+          <div class="info-row">
+            <span class="label">ID:</span>
+            <span class="value">{{ result.id }}</span>
+          </div>
+          
+          <div class="info-row" *ngIf="result.diagnosis">
+            <span class="label">Diagnosis:</span>
+            <span class="value diagnosis">{{ result.diagnosis }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">Modality:</span>
+            <span class="value modality">{{ result.modality }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">Body Part:</span>
+            <span class="value body-part">{{ result.body_part }}</span>
+          </div>
+          
+          <div class="info-row distance-row">
+            <span class="label">Distance:</span>
+            <span class="value distance" [style.color]="getDistanceColor(result.distance)">
+              {{ result.distance.toFixed(4) }}
+            </span>
+            <span class="similarity-label" [style.color]="getDistanceColor(result.distance)">
+              {{ getSimilarityLabel(result.distance) }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
